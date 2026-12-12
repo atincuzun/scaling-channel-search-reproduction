@@ -1,0 +1,14 @@
+{
+  "eval_args": {
+    "dataset": "cifar-100",
+    "task": "img-classification",
+    "metric": "acc",
+    "prm": {
+      "lr": 0.033081244722947156,
+      "momentum": 0.8315815783174096,
+      "transform": "norm_32_flip",
+      "batch": 64,
+      "epoch": 1
+    }
+  }
+}

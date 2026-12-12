@@ -1,0 +1,3 @@
+{
+  "transform": "random_resized_crop_flip_norm"
+}

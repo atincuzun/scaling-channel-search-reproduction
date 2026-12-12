@@ -1,0 +1,19 @@
+{
+  "batch": 512,
+  "best_accuracy": 0.6891285346111862,
+  "best_epoch": 200,
+  "epoch": 200,
+  "gamma": 0.053961086490168154,
+  "gpu_memory_kb": 3929982907.137945,
+  "gradient_norm": 1.105593904066948,
+  "lr": 1.0000000000000042,
+  "lr_now": 0.017937202590136838,
+  "lr_scheduler_gamma": 0.923111954187217,
+  "momentum": 0.06036577701657755,
+  "samples_per_second": 1.1901357573549307,
+  "test_loss": 0.7541313242253059,
+  "train_accuracy": 0.6891285346111862,
+  "train_loss": 0.7544552803598281,
+  "transform": "norm_64",
+  "weight_decay": 0.017937202590136838
+}

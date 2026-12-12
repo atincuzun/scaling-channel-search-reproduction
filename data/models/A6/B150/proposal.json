@@ -1,0 +1,7 @@
+{
+  "batch": 128,
+  "exp_ratio": 2,
+  "lr": 0.01,
+  "momentum": 0.61,
+  "transform": "norm_32"
+}

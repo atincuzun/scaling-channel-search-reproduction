@@ -1,0 +1,6 @@
+{
+  "lr": 0.02,
+  "momentum": 0.9,
+  "transform": "norm_32_rand_crop_pad",
+  "weight_decay": 0.001
+}

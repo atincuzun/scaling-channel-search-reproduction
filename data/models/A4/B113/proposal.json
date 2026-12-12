@@ -1,0 +1,6 @@
+{
+  "batch": 128,
+  "lr": 0.128,
+  "momentum": 0.1289223886365522,
+  "transform": "norm_256_flip"
+}

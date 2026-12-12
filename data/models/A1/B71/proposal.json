@@ -1,0 +1,6 @@
+{
+  "batch": 128,
+  "lr": 0.018,
+  "momentum": 0.85,
+  "weight_decay": 1.9e-05
+}

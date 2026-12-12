@@ -1,0 +1,6 @@
+{
+  "batch": 128,
+  "lr": 0.19275525524222034,
+  "momentum": 0.3824261480344292,
+  "transform": "random_resize_then_crop_32_and_flip"
+}

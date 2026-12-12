@@ -1,0 +1,7 @@
+{
+  "batch": 128,
+  "lr": 0.1,
+  "momentum": 0.9,
+  "transform": "norm_40_flip_jitter",
+  "weight_decay": 0.0005
+}

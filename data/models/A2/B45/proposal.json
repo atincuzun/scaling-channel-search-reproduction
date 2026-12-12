@@ -1,0 +1,5 @@
+{
+  "lr": 0.1054,
+  "momentum": 0.1002,
+  "transform": "norm_256_flip"
+}

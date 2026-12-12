@@ -1,0 +1,6 @@
+{
+  "batch": 128,
+  "lr": 0.01,
+  "momentum": 0.9,
+  "transform": "random_flip_and_normalize"
+}

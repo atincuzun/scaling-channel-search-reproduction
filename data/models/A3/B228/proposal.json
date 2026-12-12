@@ -1,0 +1,6 @@
+{
+  "batch": 128,
+  "lr": 0.0205,
+  "momentum": 0.8051,
+  "transform": "norm_32"
+}

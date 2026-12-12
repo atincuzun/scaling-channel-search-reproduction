@@ -1,0 +1,6 @@
+{
+  "lr": 0.001,
+  "momentum": 0.9,
+  "transform": "norm_32",
+  "weight_decay": 1e-05
+}

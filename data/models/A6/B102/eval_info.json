@@ -1,0 +1,25 @@
+{
+  "eval_args": {
+    "dataset": "cifar-100",
+    "task": "img-classification",
+    "metric": "acc",
+    "prm": {
+      "batch": 64,
+      "transform": "norm_32_flip",
+      "lr": 0.033081244722947156,
+      "momentum": 0.8315815783174096,
+      "weight_decay": 1.216022266335406e-05,
+      "gamma": 0.7388081066947308,
+      "epoch": 1,
+      "train_loss": 3.0832150351360936,
+      "test_loss": 3.117834255194208,
+      "train_accuracy": 0.23034,
+      "gradient_norm": 6.151698977530044,
+      "samples_per_second": 622.9904171636459,
+      "best_accuracy": 0.2236,
+      "best_epoch": 1,
+      "lr_now": 0.033081244722947156,
+      "gpu_memory_kb": 22069073
+    }
+  }
+}

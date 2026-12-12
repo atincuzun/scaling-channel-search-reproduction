@@ -1,0 +1,6 @@
+{
+  "lr": 0.00566042327759489,
+  "momentum": 0.8021614127800419,
+  "transform": "norm_32_rand_crop_flip",
+  "weight_decay": 0.0006121910245747071
+}

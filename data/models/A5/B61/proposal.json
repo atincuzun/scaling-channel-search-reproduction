@@ -1,0 +1,5 @@
+{
+  "lr": 0.01,
+  "momentum": 0.7,
+  "transform": "resize_32_center_crop_32_flip"
+}

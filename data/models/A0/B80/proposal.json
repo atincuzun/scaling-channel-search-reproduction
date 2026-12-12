@@ -1,0 +1,8 @@
+{
+  "batch": 128,
+  "erasure_ratio": 0.02,
+  "lr": 0.1,
+  "momentum": 0.9,
+  "transform": "autoaug",
+  "weight_decay": 0.0005
+}

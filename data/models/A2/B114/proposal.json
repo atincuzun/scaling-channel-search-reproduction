@@ -1,0 +1,5 @@
+{
+  "lr": 0.1,
+  "momentum": 0.9,
+  "transform": "random_rescale_to_40_and_randome_crop_32"
+}
