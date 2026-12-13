@@ -10,7 +10,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from analysis_paper_figs import original, paper_plots
+from analysis_paper_figs import paper_plots
 from measure import OUTPUT, cycle_results, extract
 
 DATA = ROOT / 'data'
@@ -46,7 +46,7 @@ def load():
             raise ValueError(f'Bad record: {path}')
         prm = args['prm'] | json.loads((path/'proposal.json').read_text())
         records.append(dict(path=str(path), prm_json=json.dumps(prm), seconds=record['duration']/1e9))
-    return pd.concat([data, pd.DataFrame(records)], axis=1)
+    return pd.concat([data, pd.DataFrame(records)], axis=1), complete.reset_index()
 
 
 def tables(data):
@@ -75,15 +75,18 @@ def tables(data):
     if not np.isclose(data.acc.max(),.3676) or data.width_group.eq('mixed').sum()!=193:
         raise ValueError('Unexpected best score or width classification')
     cycle_results(data)
+    return summary.reset_index()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--extract',action='store_true',help='Execute archived model definitions on CPU and verify the feature analysis')
+    parser.add_argument('--figure-dir', type=Path, default=OUTPUT/'figs', help='Destination for the eight PDF figures')
     args = parser.parse_args()
-    (OUTPUT/'figs').mkdir(parents=True,exist_ok=True)
-    data = load()
-    tables(data)
+    OUTPUT.mkdir(exist_ok=True)
+    args.figure_dir.mkdir(parents=True,exist_ok=True)
+    data, counts = load()
+    summary = tables(data)
     reference = DATA/'reference'
     if args.extract:
         extract(data)
@@ -91,12 +94,8 @@ def main():
             pd.testing.assert_frame_equal(pd.read_csv(path),pd.read_csv(OUTPUT/path.name),
                                           check_exact=False,rtol=1e-5,atol=1e-7)
         print('Dynamic results agree with the archived reference tables.')
-    original.apply_style()
-    original.plot_fig1_accounting()
-    original.plot_fig2_accuracy_frontier()
-    original.plot_fig4b_depth_confound()
-    paper_plots.render(OUTPUT if args.extract else reference, OUTPUT/'figs', data)
-    print('Verified: 2000 attempts, 462 CIFAR-100 results. Tables and figures: results/')
+    paper_plots.render(OUTPUT if args.extract else reference, args.figure_dir, data, counts, summary, OUTPUT)
+    print(f'Verified: 2000 attempts, 462 CIFAR-100 results. Tables: results/. Figures: {args.figure_dir}')
 
 
 if __name__ == '__main__':

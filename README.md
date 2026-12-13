@@ -4,7 +4,7 @@ Reproduction package for the [companion paper](https://arxiv.org/abs/2607.20516)
 
 ## Reproduce the paper
 
-Use a fresh Python 3.11 environment. From the repository root:
+The eight [manuscript figures](figures/) are available as vector PDFs. To regenerate them, install LaTeX with Computer Modern, T1 fonts and the `type1cm` and `type1ec` packages (e.g. TeX Live with `cm-super`). Check that `latex` is on your PATH. Use a fresh Python 3.11 environment for the statistical analysis. From the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -12,6 +12,8 @@ python reproduce.py
 ```
 
 This command reads the sanitized records, recomputes the cohort, statistics and parameter-budget comparisons, and renders eight figures under `results/figs/`. Figures 6 through 8 use the saved measurements in `data/reference/` by default. No GPU, checkpoints, or CIFAR download is required.
+
+For the manuscript layout, use `requirements-render.txt` instead of `requirements.txt` in a separate Python 3.14.4 environment with TeX Live 2026, then run `python reproduce.py`. The Python 3.11 environment can produce minor differences in label placement. The manuscript PDFs were compared at 300 dpi using the rendering environment. The `--figure-dir` option selects a different output directory.
 
 | Paper | Output in `results/` | Check |
 |---|---|---|
@@ -36,6 +38,15 @@ python reproduce.py --extract
 
 `data/inventory.csv` records all 2,250 attempts. `ERRFILE` indicates a recorded failure; raw traces, machine paths, identifiers and prompts are omitted. `accounting.csv` includes interrupted cycle A8 for auditing only. `data/proposals.csv` contains the verified A0 through A7 architectures, with channel sequences in convolutional layer order.
 
-For example, `data/models/A6/B190/` contains the proposed network (`new_nn.py`), one-epoch accuracy and duration in nanoseconds (`1.json`), evaluation settings (`eval_info.json`) and proposal overrides (`proposal.json`). The submitted analysis applies these overrides to the evaluation settings. In A6/B150 and A7/B142 the expansion ratios differ; the reported counts describe the proposals. Some training diagnostics also appear in evaluation inputs and are used only for sensitivity analysis.
+For example, `data/models/A6/B190/` contains the proposed network (`new_nn.py`), one-epoch accuracy and duration in nanoseconds (`1.json`), evaluation settings (`eval_info.json`) and proposal overrides (`proposal.json`). Some training diagnostics also appear in evaluation inputs and are used only for sensitivity analysis.
+
+**Interpreting Figure 3.** Section 7 reconstructs proposed architectures by applying `proposal.json` over the recorded evaluation settings. The accuracy comes from the actual one-epoch evaluation. Two programs multiply their layer widths by `exp_ratio` and have different proposed and evaluated channel counts:
+
+| Candidate | Proposed / evaluated ratio | Proposed parameters (plotted) | Parameters reconstructed from evaluation settings |
+|---|---:|---:|---:|
+| [A6/B150](data/models/A6/B150/) | 2 / 4 | 118,896,484 | 475,295,332 |
+| [A7/B142](data/models/A7/B142/) | 1 / 4 | 29,760,484 | 475,295,332 |
+
+The evaluation settings for these two networks used the reference value of 4. The plotted parameter counts are not the sizes of the evaluated networks for these two points. Neither point lies on the observed Pareto frontier.
 
 Each cycle has 250 generation attempts. The [nn-dataset epoch limit](https://github.com/ABrain-One/nn-dataset/blob/07706d90ba8060a1fc3d094fa499ed2d930c9553/ab/nn/util/Const.py#L73) defaults to 30 minutes. Recorded times cover verified one-epoch evaluations only, not the complete search. Independent searches with [NNGPT](https://github.com/ABrain-One/nn-gpt) can produce different programs and scores.
