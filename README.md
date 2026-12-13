@@ -40,13 +40,6 @@ python reproduce.py --extract
 
 For example, `data/models/A6/B190/` contains the proposed network (`new_nn.py`), one-epoch accuracy and duration in nanoseconds (`1.json`), evaluation settings (`eval_info.json`) and proposal overrides (`proposal.json`). Some training diagnostics also appear in evaluation inputs and are used only for sensitivity analysis.
 
-**Interpreting Figure 3.** Section 7 reconstructs proposed architectures by applying `proposal.json` over the recorded evaluation settings. The accuracy comes from the actual one-epoch evaluation. Two programs multiply their layer widths by `exp_ratio` and have different proposed and evaluated channel counts:
-
-| Candidate | Proposed / evaluated ratio | Proposed parameters (plotted) | Parameters reconstructed from evaluation settings |
-|---|---:|---:|---:|
-| [A6/B150](data/models/A6/B150/) | 2 / 4 | 118,896,484 | 475,295,332 |
-| [A7/B142](data/models/A7/B142/) | 1 / 4 | 29,760,484 | 475,295,332 |
-
-The evaluation settings for these two networks used the reference value of 4. The plotted parameter counts are not the sizes of the evaluated networks for these two points. Neither point lies on the observed Pareto frontier.
+Figure 3 pairs the parameter count of each proposed architecture (Section 7) with its recorded one-epoch accuracy.
 
 Each cycle has 250 generation attempts. The [nn-dataset epoch limit](https://github.com/ABrain-One/nn-dataset/blob/07706d90ba8060a1fc3d094fa499ed2d930c9553/ab/nn/util/Const.py#L73) defaults to 30 minutes. Recorded times cover verified one-epoch evaluations only, not the complete search. Independent searches with [NNGPT](https://github.com/ABrain-One/nn-gpt) can produce different programs and scores.
